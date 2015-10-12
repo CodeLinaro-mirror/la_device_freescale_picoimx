@@ -16,6 +16,53 @@
 
 $(call inherit-product, device/generic/brillo/brillo_base.mk)
 
+# Set soc_name
+soc_name := imx
+
+# Add wifi controlller
+$(call add_peripheral, freescale, wifi/bcm4339)
+
 PRODUCT_NAME := picoimx
 PRODUCT_BRAND := Brillo
 PRODUCT_DEVICE := picoimx
+
+PRODUCT_PACKAGES += keystore.default
+PRODUCT_PACKAGES += bootctrl.imx6ul
+PRODUCT_PACKAGES += audio.primary.imx6ul
+PRODUCT_PACKAGES += lights.imx6ul
+
+# audio effect lib
+PRODUCT_PACKAGES += libbundlewrapper
+PRODUCT_PACKAGES += libdownmix
+PRODUCT_PACKAGES += libeffectproxy
+PRODUCT_PACKAGES += libldnhncr
+PRODUCT_PACKAGES += libreverbwrapper
+PRODUCT_PACKAGES += libvisualizer
+
+# Install SabreSD-specific config file for weaved.
+PRODUCT_COPY_FILES += \
+  device/freescale/picoimx/base_product/weaved.conf:system/etc/weaved/weaved.conf
+
+PRODUCT_COPY_FILES += \
+  device/freescale/picoimx/fstab.device:root/fstab.device \
+  device/freescale/picoimx/provision-device:provision-device \
+  device/freescale/picoimx/base_product/media_codecs.xml:system/etc/media_codecs.xml \
+  device/freescale/picoimx/base_product/media_codecs_google_audio.xml:system/etc/media_codecs_google_audio.xml \
+  device/freescale/picoimx/base_product/media_codecs_google_video.xml:system/etc/media_codecs_google_video.xml \
+  device/freescale/picoimx/base_product/audio_effects.conf:system/etc/audio_effects.conf
+
+PRODUCT_COPY_FILES += \
+  system/core/rootdir/init.usb.rc:root/init.usb.rc \
+  system/core/rootdir/ueventd.rc:root/ueventd.rc \
+  device/freescale/picoimx/init.freescale.rc:root/init.freescale.rc \
+  device/freescale/picoimx/init.freescale.usb.rc:root/init.freescale.usb.rc \
+  device/freescale/picoimx/ueventd.freescale.rc:root/ueventd.freescale.rc \
+  hardware/bsp/freescale/peripheral/bootctl/tool/misc.img:misc.img \
+
+# Lights HAL package.
+DEVICE_PACKAGES += \
+  lights.$(soc_name)
+
+# WiFi HAL package.
+DEVICE_PACKAGES += \
+  wifi_driver.$(soc_name)
