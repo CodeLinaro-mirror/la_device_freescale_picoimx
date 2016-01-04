@@ -34,3 +34,11 @@ on post-fs
    restorecon /dev/block/by-name/boot_b
    restorecon /dev/block/by-name/system_a
    restorecon /dev/block/by-name/system_b
+
+on late-init
+   write /sys/class/leds/led0/delay_on 200
+   write /sys/class/leds/led0/delay_off 200
+
+on boot
+   write /sys/class/leds/led0/delay_on 1000
+   write /sys/class/leds/led0/delay_off 1000
