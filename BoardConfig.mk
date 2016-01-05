@@ -24,11 +24,7 @@ TARGET_KERNEL_ARCH := $(TARGET_ARCH)
 
 TARGET_NO_BOOTLOADER := false
 TARGET_NO_KERNEL := false
-
-TARGET_KERNEL_DTB := imx6ul-14x14-evk.dtb
 BOARD_KERNEL_BASE := 0x82800000
-
-BOARD_KERNEL_CMDLINE := console=ttymxc0,115200 init=/init androidboot.console=ttymxc0 consoleblank=0 androidboot.hardware=freescale
 
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -37,6 +33,10 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 134217728
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
+TARGET_BOOTLOADER_BOARD_NAME := picoimx
+
+TARGET_KERNEL_DTB := imx6ul-picosom-hobbit.dtb
+BOARD_KERNEL_CMDLINE := console=ttymxc5,115200 init=/init androidboot.console=ttymxc5 androidboot.hardware=freescale cma=96M
 
 BOARD_SEPOLICY_DIRS += device/freescale/picoimx/sepolicy
 

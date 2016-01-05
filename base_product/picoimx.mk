@@ -17,7 +17,7 @@
 $(call inherit-product, device/generic/brillo/brillo_base.mk)
 
 # Set soc_name
-soc_name := imx
+soc_name := imx6ul
 
 # Add wifi controlller
 $(call add_peripheral, freescale, wifi/bcm4339)
