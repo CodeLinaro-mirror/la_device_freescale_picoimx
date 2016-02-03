@@ -41,7 +41,7 @@ BOARD_KERNEL_CMDLINE := console=ttymxc5,115200 init=/init androidboot.console=tt
 BOARD_SEPOLICY_DIRS += device/freescale/picoimx/sepolicy
 
 # Set up the local kernel.
-TARGET_KERNEL_SRC := hardware/bsp/kernel/freescale/picoimx-3.14
+TARGET_KERNEL_SRC := hardware/bsp/kernel/freescale/kernel_imx
 TARGET_KERNEL_DEFCONFIG := imx_v7_android_defconfig
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
 
