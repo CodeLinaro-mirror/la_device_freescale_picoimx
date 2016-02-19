@@ -28,6 +28,7 @@ PRODUCT_DEVICE := picoimx
 
 # Call vendor's peripheral mk.
 include hardware/bsp/freescale/peripheral/wifi/bcm4339/peripheral.mk
+include hardware/bsp/freescale/peripheral/bluetooth/bcm4339/peripheral.mk
 
 PRODUCT_PACKAGES += keystore.default
 PRODUCT_PACKAGES += bootctrl.imx6ul
