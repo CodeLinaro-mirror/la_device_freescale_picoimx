@@ -28,11 +28,13 @@ PRODUCT_DEVICE := picoimx
 
 # Call vendor's peripheral mk.
 include hardware/bsp/freescale/peripheral/wifi/bcm4339/peripheral.mk
+include hardware/bsp/freescale/peripheral/bluetooth/bcm4339/peripheral.mk
 
 PRODUCT_PACKAGES += keystore.default
 PRODUCT_PACKAGES += bootctrl.imx6ul
 PRODUCT_PACKAGES += audio.primary.imx6ul
 PRODUCT_PACKAGES += lights.imx6ul
+PRODUCT_PACKAGES += bt_bcm_bcm4339.imx
 
 # audio effect lib
 PRODUCT_PACKAGES += libbundlewrapper
