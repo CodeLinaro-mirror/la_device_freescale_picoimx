@@ -16,5 +16,5 @@
 
 # This has to live here for now as the variables it requires are
 # not read when BoardConfig.mk is parsed.
-include device/freescale/picoimx/kernel-fsl.mk
+include device/generic/brillo/kernel.mk
 
