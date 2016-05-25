@@ -49,5 +49,5 @@ TARGET_KERNEL_CONFIGS := hardware/bsp/freescale/soc/picoimx/soc.kconf
 WIFI_DRIVER_HAL_MODULE := wifi_driver.$(soc_name)
 WIFI_DRIVER_HAL_PERIPHERAL := bcm4339
 
-BOARD_MKBOOTIMG_ARGS := --second $(ANDROID_PRODUCT_OUT)/kernel.dtb \
+BOARD_MKBOOTIMG_ARGS := --second $(PRODUCT_OUT)/kernel.dtb \
 						--base $(BOARD_KERNEL_BASE)
